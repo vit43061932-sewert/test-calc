@@ -24,11 +24,10 @@ jobs:
 
       - name: Предварительная установка рабочих Android Build-Tools
         run: |
-          mkdir -p ~/.buildozer/android/platform
+          mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools
           wget -q https://google.com -O cmdtools.zip
-          unzip -q cmdtools.zip -d ~/.buildozer/android/platform/android-sdk
-          mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest
-          mv ~/.buildozer/android/platform/android-sdk/cmdline-tools/* ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/ || true
+          unzip -q cmdtools.zip -d ~/.buildozer/android/platform/android-sdk/cmdline-tools
+          mv ~/.buildozer/android/platform/android-sdk/cmdline-tools/cmdline-tools ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest
           yes | ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "platform-tools" "platforms;android-33" "build-tools;34.0.0"
 
       - name: Сборка APK
